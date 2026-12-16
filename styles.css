@@ -52,3 +52,12 @@ ol li:before{content:"";position:absolute;left:-30px;top:8px;width:11px;height:1
 .photo.tall{border-radius:50px;aspect-ratio:4/5;max-width:480px;margin:auto;object-position:50% 40%}
 .navy{color:var(--navy)}
 .photo.round{width:min(100%,540px);height:auto}
+.portrait{position:relative;max-width:550px;margin:auto}
+.portrait .photo{width:100%}
+.smiski{position:absolute;left:64%;top:54%;width:48%;height:auto}
+body{overflow-x:hidden}
+.skills{display:flex;flex-wrap:wrap;gap:12px;list-style:none;padding:0;margin:16px 0 0}
+.skills li{color:#fff;border-radius:9px;padding:8px 14px}
+.skills .soft,.dot.soft{background:var(--main)}.skills .tech,.dot.tech{background:var(--navy)}
+.legend{display:flex;gap:20px;margin:8px 0}.legend span{display:flex;align-items:center;gap:8px;font:600 14px Gabarito,sans-serif}
+.dot{display:inline-block;width:16px;height:16px;border-radius:50%}
