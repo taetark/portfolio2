@@ -68,3 +68,5 @@ body{overflow-x:hidden}
 .toggle:hover{background:var(--main);color:var(--btn-text)}
 .wrap{position:relative}
 @media(max-width:700px){.toggle{top:8px;right:12px}}
+.tools{display:flex;flex-wrap:wrap;justify-content:center;gap:48px 96px;margin:40px 0 72px}.toolgroup{text-align:center}.toolgroup h3{font:400 32px 'Instrument Serif',serif;margin:0 0 20px}.logos{display:flex;flex-wrap:wrap;justify-content:center;gap:24px;align-items:center}.logos img{height:95px;width:auto;max-width:150px;object-fit:contain}
+.logos img.wide{height:auto;max-width:190px}:root[data-theme=dark] .logos img.chip{background:#fffae2;border-radius:14px;padding:8px}
