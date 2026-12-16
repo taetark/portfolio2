@@ -5,7 +5,10 @@
 <meta name="color-scheme" content="light dark">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Arien — Projects</title>
-<script>try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<script>(function(){var d=document.documentElement,t=null,m=null;try{t=localStorage.getItem("theme");m=localStorage.getItem("motion")}catch(e){}
+if(t==="dark"||t==="light")d.setAttribute("data-theme",t);
+var red=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+d.setAttribute("data-motion",m==="on"||m==="off"?m:(red?"off":"on"))})();</script>
 <link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400;700&family=Host+Grotesk:wght@600;700&family=Instrument+Serif&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--navy-text:#12263a;--btn-text:#fff;--bg:#fffae2;--fg:#000;--main:#747864;--ph:#d9d9d9;--navy:#12263a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -78,24 +81,69 @@ body{overflow-x:hidden}
 .toggle:hover{background:var(--main);color:var(--btn-text)}
 .wrap{position:relative}
 @media(max-width:700px){.toggle{top:8px;right:12px}}
+
+:root{--btn-hover:#12263a}
+:root[data-theme=dark]{--btn-hover:#fffae2}
+a:focus-visible,button:focus-visible{outline:3px solid var(--navy-text);outline-offset:3px}
+.controls{position:absolute;top:24px;right:24px;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.controls .toggle{position:static}
+@media(max-width:700px){.controls{top:8px;right:12px}nav{padding-top:72px}}
+.btn:hover{background:var(--btn-hover)}
+.btn,.more{position:relative;overflow:hidden;isolation:isolate}
+.btn::before,.more::before{content:"";position:absolute;inset:0;z-index:-1;transform:translateX(-101%)}
+.btn::before{background:var(--btn-hover)}.more::before{background:var(--main)}
+.btn:hover::before,.btn:focus-visible::before,.more:hover::before,.more:focus-visible::before{transform:none}
+.more{display:inline-flex;align-items:center;gap:10px;margin-top:16px;border:1px solid var(--main);border-radius:99px;padding:10px 20px;color:var(--fg);text-decoration:none;font:600 14px 'Host Grotesk',sans-serif}
+.more:hover,.more:focus-visible{color:var(--btn-text)}
+.more .arr{display:inline-block}
+.pn{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:72px 0 0}
+.soon h3{margin:0 0 8px}.soon p{margin:0}.soon{text-align:center;font-size:16px}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+html[data-motion=on] .rise{animation:rise .9s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d,0ms)}
+html[data-motion=on] [data-reveal]{opacity:0;transform:translateY(22px);transition:opacity .8s cubic-bezier(.2,.7,.2,1) var(--d,0ms),transform .8s cubic-bezier(.2,.7,.2,1) var(--d,0ms)}
+html[data-motion=on] [data-reveal].in{opacity:1;transform:none}
+html[data-motion=on] nav a{background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat;transition:background-size .35s}
+html[data-motion=on] nav a:hover,html[data-motion=on] nav a:focus-visible{background-size:100% 2px}
+html[data-motion=on] .btn::before,html[data-motion=on] .more::before{transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+html[data-motion=on] .more .arr{transition:transform .35s}
+html[data-motion=on] .more:hover .arr,html[data-motion=on] .more:focus-visible .arr{transform:translateX(5px)}
+html[data-motion=on] .grid2 article,html[data-motion=on] .grid3 article{transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+html[data-motion=on] .grid2 article:hover,html[data-motion=on] .grid3 article:hover,html[data-motion=on] .grid2 article:focus-within,html[data-motion=on] .grid3 article:focus-within{transform:translateY(-6px)}
+html[data-motion=on] .photo.round,html[data-motion=on] .logos img,html[data-motion=on] .skills li{transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+html[data-motion=on] .photo.round:hover{transform:scale(1.03)}
+html[data-motion=on] .logos img:hover{transform:translateY(-5px) scale(1.06)}
+html[data-motion=on] .skills li:hover{transform:translateY(-2px)}
 </style>
 </head>
 <body>
 <div class="wrap">
-<button id="theme-toggle" class="toggle" type="button" aria-pressed="false">☾ dark mode</button>
+<div class="controls"><button id="motion-toggle" class="toggle" type="button">⏸ pause motion</button><button id="theme-toggle" class="toggle" type="button" aria-pressed="false">☾ dark mode</button></div>
 <nav aria-label="Main"><a href="index.html">HOME</a><a href="about.html">ABOUT</a><a href="projects.html" aria-current="page">PROJECTS</a><a href="#contact">CONTACT</a></nav>
 <main>
 <a href="index.html">&lt; head back</a><h1 style="margin-top:32px">my project list</h1>
 <div class="tabs"><button data-t="hack" aria-pressed="true">hackathons</button><button data-t="work" aria-pressed="false">work</button><button data-t="personal" aria-pressed="false">personal</button></div>
-<div id="hack"><div class="grid2"><article class=""><div class="ph">Trustline image</div><div class="cap"><h3>Trustline</h3><small>Nat Ignite 2025</small><p>Trustline is a platform made to protect older adults from deep-fake voice scams</p></div></article><article class=""><div class="ph">Haven image</div><div class="cap"><h3>Haven</h3><small>HackED 2026</small><p>Haven is a web app used to check how accessible a building is based on accessibility guides</p></div></article><article class=""><div class="ph">Guard Ready image</div><div class="cap"><h3>Guard Ready</h3><small>DevCon 2026</small><p>Description coming soon.</p></div></article><article class=""><div class="ph">Wâhkôhtowin image</div><div class="cap"><h3>Wâhkôhtowin</h3><small>ColorStack 2026</small><p>Description coming soon.</p></div></article><article class=""><div class="ph">Lint image</div><div class="cap"><h3>Lint</h3><small>FigBuild 2026</small><p>Description coming soon.</p></div></article><article class=""><div class="ph">Lockedin image</div><div class="cap"><h3>Lockedin</h3><small>nwHacks 2026</small><p>Description coming soon.</p></div></article></div></div><div id="work" hidden><div class="grid2"><article class=""><div class="ph">NATSite image</div><div class="cap"><h3>NATSite</h3><small></small><p>Description coming soon.</p></div></article><article class=""><div class="ph">EHT image</div><div class="cap"><h3>EHT</h3><small></small><p>Description coming soon.</p></div></article><article class=""><div class="ph">Internal Tools image</div><div class="cap"><h3>Internal Tools</h3><small></small><p>Description coming soon.</p></div></article><article class="soon">coming soon...</article></div></div><div id="personal" hidden><div class="grid2"><article class=""><div class="ph">Finder image</div><div class="cap"><h3>Finder</h3><small>Personal Project</small><p>Description coming soon.</p></div></article><article class="soon">coming soon...</article></div></div>
+<div id="hack"><div class="grid2"><article class=""><div class="ph">Trustline image</div><div class="cap"><h3>Trustline</h3><small>Nat Ignite 2025</small><p>Trustline is a platform made to protect older adults from deep-fake voice scams</p><a class="more" href="project-trustline.html" aria-label="View more about Trustline">view more <span class="arr" aria-hidden="true">→</span></a></div></article><article class=""><div class="ph">Haven image</div><div class="cap"><h3>Haven</h3><small>HackED 2026</small><p>Haven is a web app used to check how accessible a building is based on accessibility guides</p><a class="more" href="project-haven.html" aria-label="View more about Haven">view more <span class="arr" aria-hidden="true">→</span></a></div></article><article class=""><div class="ph">Guard Ready image</div><div class="cap"><h3>Guard Ready</h3><small>DevCon 2026</small><p>Description coming soon.</p><a class="more" href="project-guard-ready.html" aria-label="View more about Guard Ready">view more <span class="arr" aria-hidden="true">→</span></a></div></article><article class=""><div class="ph">Wâhkôhtowin image</div><div class="cap"><h3>Wâhkôhtowin</h3><small>ColorStack 2026</small><p>Description coming soon.</p><a class="more" href="project-wahkohtowin.html" aria-label="View more about Wâhkôhtowin">view more <span class="arr" aria-hidden="true">→</span></a></div></article><article class=""><div class="ph">Lint image</div><div class="cap"><h3>Lint</h3><small>FigBuild 2026</small><p>Description coming soon.</p><a class="more" href="project-lint.html" aria-label="View more about Lint">view more <span class="arr" aria-hidden="true">→</span></a></div></article><article class=""><div class="ph">Lockedin image</div><div class="cap"><h3>Lockedin</h3><small>nwHacks 2026</small><p>Description coming soon.</p><a class="more" href="project-lockedin.html" aria-label="View more about Lockedin">view more <span class="arr" aria-hidden="true">→</span></a></div></article></div></div><div id="work" hidden><div class="grid2"><article class=""><div class="ph">NATSite image</div><div class="cap"><h3>NATSite</h3><small></small><p>Description coming soon.</p><a class="more" href="project-natsite.html" aria-label="View more about NATSite">view more <span class="arr" aria-hidden="true">→</span></a></div></article><article class=""><div class="ph">EHT image</div><div class="cap"><h3>EHT</h3><small></small><p>Description coming soon.</p><a class="more" href="project-eht.html" aria-label="View more about EHT">view more <span class="arr" aria-hidden="true">→</span></a></div></article><article class=""><div class="ph">Internal Tools image</div><div class="cap"><h3>Internal Tools</h3><small></small><p>Description coming soon.</p><a class="more" href="project-internal-tools.html" aria-label="View more about Internal Tools">view more <span class="arr" aria-hidden="true">→</span></a></div></article><article class="soon">coming soon...</article></div></div><div id="personal" hidden><div class="grid2"><article class=""><div class="ph">Finder image</div><div class="cap"><h3>Finder</h3><small>Personal Project</small><p>Description coming soon.</p><a class="more" href="project-finder.html" aria-label="View more about Finder">view more <span class="arr" aria-hidden="true">→</span></a></div></article><article class="soon">coming soon...</article></div></div>
 </main>
 <footer class="center" id="contact" style="margin:100px 0 40px"><h2>wanna find me?</h2><p class="serif">arien (dot) alabar (at) gmail (dot) com</p><ul class="tags" style="justify-content:center"><li><a href="https://www.linkedin.com/in/arienalabar/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://github.com/taetark" target="_blank" rel="noopener">GitHub</a></li><li><a href="https://devpost.com/taetark" target="_blank" rel="noopener">Devpost</a></li></ul></footer>
 </div>
 <script src="script.js"></script>
 <script>
-(function(){var r=document.documentElement,b=document.getElementById("theme-toggle");
-function show(){var d=r.getAttribute("data-theme")==="dark";b.textContent=d?"☀ light mode":"☾ dark mode";b.setAttribute("aria-pressed",d)}
-b.addEventListener("click",function(){var n=r.getAttribute("data-theme")==="dark"?"light":"dark";r.setAttribute("data-theme",n);try{localStorage.setItem("theme",n)}catch(e){}show()});show()})();
+(function(){var r=document.documentElement;
+var tb=document.getElementById("theme-toggle"),mb=document.getElementById("motion-toggle"),img=document.getElementById("doodle");
+function showTheme(){var d=r.getAttribute("data-theme")==="dark";tb.textContent=d?"☀ light mode":"☾ dark mode";tb.setAttribute("aria-pressed",d)}
+function showMotion(){var on=r.getAttribute("data-motion")==="on";mb.textContent=on?"⏸ pause motion":"▶ play motion";if(img){var s=on?img.getAttribute("data-gif"):img.getAttribute("data-still");if(img.getAttribute("src")!==s)img.setAttribute("src",s)}}
+tb.addEventListener("click",function(){var n=r.getAttribute("data-theme")==="dark"?"light":"dark";r.setAttribute("data-theme",n);try{localStorage.setItem("theme",n)}catch(e){}showTheme()});
+mb.addEventListener("click",function(){var n=r.getAttribute("data-motion")==="on"?"off":"on";r.setAttribute("data-motion",n);try{localStorage.setItem("motion",n)}catch(e){}showMotion()});
+showTheme();showMotion();
+var sel="main > h1,main > h2,main > h4,main > p,main > a,main section > h1,main section > h2,main section > h4,main section > p,main section > a,main .two > *,.center > h2,.center > p,.center > a.btn,.grid3 > *,.grid2 > *,ol li,.skills li,.legend,.toolgroup,.pn,#contact > *";
+var els=[].slice.call(document.querySelectorAll(sel));
+function idx(e){return Math.min([].indexOf.call(e.parentNode.children,e),5)*90}
+els.forEach(function(e){var d=idx(e);e.style.setProperty("--d",d+"ms");
+ if(e.getBoundingClientRect().top<window.innerHeight*0.92&&e.getBoundingClientRect().bottom>0){e.classList.add("rise")}else{e.setAttribute("data-reveal","")}});
+if("IntersectionObserver" in window){var io=new IntersectionObserver(function(list){list.forEach(function(en){if(en.isIntersecting){var e=en.target;e.classList.add("in");io.unobserve(e);setTimeout(function(){e.removeAttribute("data-reveal");e.classList.remove("in")},1500)}})},{threshold:0.12,rootMargin:"0px 0px -6% 0px"});
+ els.forEach(function(e){if(e.hasAttribute("data-reveal"))io.observe(e)})}
+else{els.forEach(function(e){e.removeAttribute("data-reveal")})}
+})();
 </script>
 </body>
 </html>
