@@ -70,3 +70,6 @@ body{overflow-x:hidden}
 @media(max-width:700px){.toggle{top:8px;right:12px}}
 .tools{display:flex;flex-wrap:wrap;justify-content:center;gap:48px 96px;margin:40px 0 72px}.toolgroup{text-align:center}.toolgroup h3{font:400 32px 'Instrument Serif',serif;margin:0 0 20px}.logos{display:flex;flex-wrap:wrap;justify-content:center;gap:24px;align-items:center}.logos img{height:95px;width:auto;max-width:150px;object-fit:contain}
 .logos img.wide{height:auto;max-width:190px}:root[data-theme=dark] .logos img.chip{background:#fffae2;border-radius:14px;padding:8px}
+html[data-motion=on] .tab-out{opacity:0;transition:opacity .18s ease}
+html[data-motion=on] .tab-in .grid2 > *{animation:rise .6s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(var(--i,0)*90ms)}
+html[data-motion=on] .tabs button{transition:color .3s}
