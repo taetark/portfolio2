@@ -1,9 +1,6 @@
-:root{--bg:#fffae2;--fg:#000;--main:#747864;--ph:#d9d9d9;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{--bg:#fffae2;--fg:#000;--main:#747864;--ph:#d9d9d9;--navy:#12263a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#1d1d18;--fg:#fffae2;--main:#b4b99f;--ph:#44443c;color-scheme:dark}
-}
 
-:root[data-theme=dark]{--bg:#1d1d18;--fg:#fffae2;--main:#b4b99f;--ph:#44443c;color-scheme:dark}
 
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.4 Gabarito,sans-serif}
@@ -19,7 +16,7 @@ h4{font-size:24px}
 
 nav{display:flex;gap:clamp(16px,4vw,48px);justify-content:center;padding:40px 0;font-size:16px}
 nav a{text-decoration:none}
-nav a[aria-current]{text-decoration:underline}
+nav a[aria-current]{text-decoration:underline;color:var(--navy);font-weight:700}
 
 em{font-style:normal;color:var(--main)}
 .serif{font-family:'Instrument Serif',serif;font-size:24px}
@@ -29,7 +26,7 @@ em{font-style:normal;color:var(--main)}
 .ph{background:var(--ph);border-radius:50px;aspect-ratio:351/296;display:grid;place-items:center;text-align:center;padding:16px}
 .round{border-radius:50%;aspect-ratio:1;max-width:540px}
 
-.btn{display:inline-block;background:var(--main);color:var(--bg);border:0;border-radius:99px;padding:22px 56px;font:32px 'Instrument Serif',serif;text-decoration:none;text-align:center}
+.btn{display:inline-block;background:var(--main);color:#fff;border:0;border-radius:99px;padding:22px 56px;font:32px 'Instrument Serif',serif;text-decoration:none;text-align:center}
 
 .center{text-align:center;margin:0 0 140px}
 .grid3,.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:56px 45px;margin:40px 0}
@@ -53,3 +50,5 @@ ol li:before{content:"";position:absolute;left:-30px;top:8px;width:11px;height:1
 .photo{display:block;width:100%;height:auto;object-fit:cover}
 .photo.round{border-radius:50%;aspect-ratio:1;max-width:540px;margin:auto}
 .photo.tall{border-radius:50px;aspect-ratio:4/5;max-width:480px;margin:auto;object-position:50% 40%}
+.navy{color:var(--navy)}
+.photo.round{width:min(100%,540px);height:auto}
